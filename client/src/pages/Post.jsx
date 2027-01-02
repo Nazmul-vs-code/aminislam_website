@@ -12,7 +12,10 @@ export default function Post({ lang, user }) {
   const [comment, setComment] = useState("");
   const [reaction, setReaction] = useState("");
   useEffect(() => {
-    api(`/api/posts/${id}`).then(setPost);
+    api(`/api/posts/${id}`).then((post) => {
+      setPost(post);
+      setReaction(post.user_reaction || "");
+    });
     api(`/api/posts/${id}/comments`).then(setComments);
   }, [id]);
 

@@ -1,6 +1,6 @@
 import { Button, Input, Select, SelectItem, Textarea } from "@heroui/react";
 
-export default function PostEditor({ lang, form, setForm, editing, onSubmit, onImageUpload, uploading }) {
+export default function PostEditor({ lang, form, setForm, editing, onSubmit }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4 border p-5 mb-10">
       <Input
@@ -20,13 +20,6 @@ export default function PostEditor({ lang, form, setForm, editing, onSubmit, onI
         label={lang === "en" ? "Featured image URL (optional)" : "ফিচার্ড ছবি URL (ঐচ্ছিক)"}
         value={form.featuredImage}
         onChange={(event) => setForm({ ...form, featuredImage: event.target.value })}
-      />
-      <Input
-        type="file"
-        accept="image/*"
-        label={lang === "en" ? "Upload featured image" : "ফিচার্ড ছবি আপলোড"}
-        onChange={(event) => onImageUpload(event.target.files?.[0])}
-        isDisabled={uploading}
       />
       <Select
         label={lang === "en" ? "Status" : "স্ট্যাটাস"}

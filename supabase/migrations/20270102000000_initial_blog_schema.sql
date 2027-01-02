@@ -115,22 +115,3 @@ create policy "Users can change their comments"
   on public.comments for update using (auth.uid() = user_id or public.is_admin());
 create policy "Users and admins can delete comments"
   on public.comments for delete using (auth.uid() = user_id or public.is_admin());
-
-insert into storage.buckets(id, name, public)
-values ('post-images', 'post-images', true)
-on conflict (id) do update set public = excluded.public;
-
-create policy "Post images are public"
-  on storage.objects for select using (bucket_id = 'post-images');
-create policy "Admins can upload post images"
-  on storage.objects for insert with check (
-    bucket_id = 'post-images' and public.is_admin()
-  );
-create policy "Admins can update post images"
-  on storage.objects for update using (
-    bucket_id = 'post-images' and public.is_admin()
-  );
-create policy "Admins can delete post images"
-  on storage.objects for delete using (
-    bucket_id = 'post-images' and public.is_admin()
-  );

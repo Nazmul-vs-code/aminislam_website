@@ -40,12 +40,17 @@ function normalizePost(post) {
 async function postById(id) {
   const { data, error } = await supabase
     .from("posts")
-    .select("*, author:profiles(name,picture), reactions(emoji)")
+    .select("*, author:profiles(name,picture), reactions(emoji,user_id)")
     .eq("id", id)
     .eq("status", "published")
     .single();
   if (error) fail(error.message);
-  return normalizePost(data);
+  const post = normalizePost(data);
+  const { data: { session } } = await supabase.auth.getSession();
+  post.user_reaction = session?.user
+    ? (data.reactions || []).find((item) => item.user_id === session.user.id)?.emoji || ""
+    : "";
+  return post;
 }
 
 async function comments(postId) {
