@@ -25,10 +25,16 @@ export default function Header({ lang, user, menuOpen, setMenuOpen, changeLang, 
 
   return (
     <>
-      <Navbar maxWidth="xl" isBordered className="bg-white">
-        <NavbarBrand><Link to="/" className="font-bold text-xl">{t.title}</Link></NavbarBrand>
-        <NavbarContent justify="end" className="hidden sm:flex">
+      <Navbar maxWidth="xl" isBordered className="site-navbar">
+        <NavbarBrand>
+          <Link to="/" className="brand-mark">
+            <span className="brand-icon">AI</span>
+            <span>{t.title}</span>
+          </Link>
+        </NavbarBrand>
+        <NavbarContent justify="end" className="hidden sm:flex gap-7">
           {navigation}
+          <NavbarItem><Link to="/#stories" className="nav-link">{lang === "en" ? "Stories" : "গল্প"}</Link></NavbarItem>
           <NavbarItem><LanguageToggle lang={lang} onChange={changeLang} /></NavbarItem>
           <NavbarItem>{account}</NavbarItem>
         </NavbarContent>
@@ -39,8 +45,9 @@ export default function Header({ lang, user, menuOpen, setMenuOpen, changeLang, 
         </NavbarContent>
       </Navbar>
       {menuOpen && (
-        <div className="sm:hidden border-b p-4 flex flex-col gap-3 bg-white">
+        <div className="sm:hidden mobile-nav">
           <Link to="/" onClick={() => setMenuOpen(false)}>{t.home}</Link>
+          <Link to="/#stories" onClick={() => setMenuOpen(false)}>{lang === "en" ? "Stories" : "গল্প"}</Link>
           {user?.role === "admin" && <Link to="/admin" onClick={() => setMenuOpen(false)}>{t.dashboard}</Link>}
           <LanguageToggle lang={lang} onChange={changeLang} />
           {account}

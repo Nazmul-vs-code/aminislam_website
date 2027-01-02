@@ -38,7 +38,7 @@ export default function App() {
         login={login}
         logout={logout}
       />
-      <main className="max-w-5xl mx-auto px-5 py-10">
+      <main className="site-main">
         <Routes>
           <Route path="/" element={<Home lang={lang} />} />
           <Route path="/posts/:id" element={<Post lang={lang} user={user} />} />
