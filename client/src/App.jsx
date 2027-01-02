@@ -12,7 +12,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
-
+ 
   useEffect(() => {
     api("/api/auth/me").then(({ user }) => setUser(user)).catch(() => setUser(null));
   }, []);
