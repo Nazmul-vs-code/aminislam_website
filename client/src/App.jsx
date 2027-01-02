@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import { api } from "./api";
+import { supabase } from "./lib/supabase";
 import Home from "./pages/Home";
 import Post from "./pages/Post";
 import Dashboard from "./pages/Dashboard";
@@ -15,10 +16,20 @@ export default function App() {
  
   useEffect(() => {
     api("/api/auth/me").then(({ user }) => setUser(user)).catch(() => setUser(null));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async () => {
+      api("/api/auth/me").then(({ user }) => setUser(user)).catch(() => setUser(null));
+    });
+    return () => subscription.unsubscribe();
   }, []);
   const changeLang = (value) => { setLang(value); localStorage.setItem("lang", value); };
-  const login = async ({ credential }) => {
-    const data = await api("/api/auth/google", { method: "POST", body: JSON.stringify({ credential }) });
+  const login = async ({ email, password, name, signUp }) => {
+    const data = await api(signUp ? "/api/auth/signup" : "/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password, name })
+    });
+    if (data.needsConfirmation) {
+      throw new Error("Check your email to confirm your account, then sign in.");
+    }
     setUser(data.user);
   };
   const logout = async () => {
