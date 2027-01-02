@@ -1,3 +1,8 @@
 export default function ErrorMessage({ message }) {
-  return message ? <p className="text-red-600">{message}</p> : null;
+  return message ? (
+    <div className="api-error" role="alert">
+      <strong>Stories are temporarily unavailable</strong>
+      <span>{message}</span>
+    </div>
+  ) : null;
 }

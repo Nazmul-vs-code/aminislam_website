@@ -195,6 +195,19 @@ a { color: inherit; }
   letter-spacing: -2px;
 }
 .section-heading > p { max-width: 310px; color: var(--muted); line-height: 1.6; }
+.api-error {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  border: 1px solid #dcc5bd;
+  border-radius: 12px;
+  background: #fff7f3;
+  color: #78483c;
+  font-size: 14px;
+}
+.api-error strong { color: #5d342a; }
 .stories-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
