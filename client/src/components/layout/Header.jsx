@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import {
-  Button, Input, Modal, ModalBody, ModalContent, ModalFooter,
-  ModalHeader, Navbar, NavbarBrand, NavbarContent, NavbarItem
+  Button, Input, Navbar, NavbarBrand, NavbarContent, NavbarItem
 } from "@heroui/react";
 import { FiLogIn, FiLogOut, FiMenu, FiX } from "react-icons/fi";
 import LanguageToggle from "../common/LanguageToggle";
@@ -28,9 +27,9 @@ export default function Header({ lang, user, menuOpen, setMenuOpen, changeLang, 
     </>
   );
   const account = user ? (
-    <Button size="sm" color="primary" onPress={logout}><FiLogOut />{t.logout}</Button>
+    <Button size="sm" className="account-button" onPress={logout}><FiLogOut />{t.logout}</Button>
   ) : (
-    <Button size="sm" color="primary" onPress={() => setAuthOpen(true)}>
+    <Button size="sm" className="account-button" onPress={() => setAuthOpen(true)}>
       <FiLogIn />{lang === "en" ? "Sign in" : "সাইন ইন"}
     </Button>
   );
@@ -78,35 +77,50 @@ export default function Header({ lang, user, menuOpen, setMenuOpen, changeLang, 
           {account}
         </div>
       )}
-      <Modal isOpen={authOpen} onOpenChange={setAuthOpen}>
-        <ModalContent>
-          <form onSubmit={submitAuth}>
-            <ModalHeader>{signUp
-              ? (lang === "en" ? "Create account" : "অ্যাকাউন্ট তৈরি করুন")
-              : (lang === "en" ? "Welcome back" : "পুনরায় স্বাগতম")}</ModalHeader>
-            <ModalBody className="gap-4">
+      {authOpen && (
+        <div className="auth-backdrop" role="presentation" onMouseDown={() => setAuthOpen(false)}>
+          <section
+            className="auth-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="auth-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <button className="auth-close" type="button" aria-label="Close" onClick={() => setAuthOpen(false)}>
+              <FiX />
+            </button>
+            <div className="auth-kicker">Amin Islam</div>
+            <h2 id="auth-title">
+              {signUp
+                ? (lang === "en" ? "Create your account" : "আপনার অ্যাকাউন্ট তৈরি করুন")
+                : (lang === "en" ? "Welcome back" : "পুনরায় স্বাগতম")}
+            </h2>
+            <p>
+              {signUp
+                ? (lang === "en" ? "Join the conversation and share your thoughts." : "আলোচনায় যুক্ত হয়ে আপনার ভাবনা শেয়ার করুন।")
+                : (lang === "en" ? "Sign in to react and leave comments." : "প্রতিক্রিয়া ও মন্তব্য করতে সাইন ইন করুন।")}
+            </p>
+            <form onSubmit={submitAuth} className="auth-form">
               {signUp && (
                 <Input label={lang === "en" ? "Name" : "নাম"} value={name} onChange={(event) => setName(event.target.value)} isRequired />
               )}
               <Input type="email" label="Email" value={email} onChange={(event) => setEmail(event.target.value)} isRequired />
               <Input type="password" label={lang === "en" ? "Password" : "পাসওয়ার্ড"} value={password} onChange={(event) => setPassword(event.target.value)} isRequired minLength={6} />
-              {authError && <p className="text-sm text-red-600">{authError}</p>}
-            </ModalBody>
-            <ModalFooter className="justify-between">
-              <Button variant="light" onPress={() => setSignUp(!signUp)}>
+              {authError && <p className="auth-error" role="alert">{authError}</p>}
+              <Button type="submit" className="auth-submit" isLoading={submitting}>
                 {signUp
-                  ? (lang === "en" ? "Sign in instead" : "সাইন ইন করুন")
-                  : (lang === "en" ? "Create account" : "অ্যাকাউন্ট তৈরি")}
-              </Button>
-              <Button type="submit" color="primary" isLoading={submitting}>
-                {signUp
-                  ? (lang === "en" ? "Create" : "তৈরি")
+                  ? (lang === "en" ? "Create account" : "অ্যাকাউন্ট তৈরি")
                   : (lang === "en" ? "Sign in" : "সাইন ইন")}
               </Button>
-            </ModalFooter>
-          </form>
-        </ModalContent>
-      </Modal>
+            </form>
+            <button type="button" className="auth-switch" onClick={() => { setAuthError(""); setSignUp(!signUp); }}>
+              {signUp
+                ? (lang === "en" ? "Already have an account? Sign in" : "অ্যাকাউন্ট আছে? সাইন ইন করুন")
+                : (lang === "en" ? "New here? Create an account" : "নতুন? অ্যাকাউন্ট তৈরি করুন")}
+            </button>
+          </section>
+        </div>
+      )}
     </>
   );
 }

@@ -30,7 +30,8 @@ export default function App() {
     if (data.needsConfirmation) {
       throw new Error("Check your email to confirm your account, then sign in.");
     }
-    setUser(data.user);
+    const refreshed = await api("/api/auth/me");
+    setUser(refreshed.user);
   };
   const logout = async () => {
     await api("/api/auth/logout", { method: "POST" });

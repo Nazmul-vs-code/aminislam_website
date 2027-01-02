@@ -61,6 +61,13 @@ a { color: inherit; }
   transition: color .2s ease;
 }
 .nav-link:hover { color: #2d6b59; }
+.account-button {
+  background: var(--green) !important;
+  color: white !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0 18px;
+}
 .mobile-nav {
   display: flex;
   flex-direction: column;
@@ -348,6 +355,91 @@ a { color: inherit; }
   font-size: 12px;
 }
 
+.auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 26, 21, .72);
+  backdrop-filter: blur(8px);
+}
+.auth-dialog {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 38px;
+  border: 1px solid rgba(23, 63, 53, .12);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .28);
+  animation: auth-enter .18s ease-out;
+}
+.auth-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f3ef;
+  color: var(--ink);
+  cursor: pointer;
+}
+.auth-kicker {
+  color: #4c7569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.auth-dialog h2 {
+  margin: 10px 40px 10px 0;
+  font-family: "Libre Baskerville", serif;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.auth-dialog > p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.auth-form { display: grid; gap: 16px; }
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+  background: var(--green) !important;
+  color: white !important;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.auth-error {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff1ed;
+  color: #9a4636;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.auth-switch {
+  width: 100%;
+  margin-top: 18px;
+  border: 0;
+  background: transparent;
+  color: #315d50;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+@keyframes auth-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes shimmer {
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
@@ -373,4 +465,5 @@ a { color: inherit; }
   .footer-inner, .footer-bottom { flex-direction: column; }
   .footer-links { flex-wrap: wrap; }
   .footer-bottom { gap: 8px; }
+  .auth-dialog { padding: 30px 22px; }
 }

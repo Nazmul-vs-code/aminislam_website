@@ -12,7 +12,18 @@ async function currentUser() {
     .select("id,email,name,picture,role")
     .eq("id", session.user.id)
     .single();
-  if (error) fail(error.message);
+  if (error) {
+    if (error.code === "PGRST116") {
+      return {
+        id: session.user.id,
+        email: session.user.email,
+        name: session.user.user_metadata?.name || session.user.email?.split("@")[0] || "User",
+        picture: session.user.user_metadata?.picture || null,
+        role: "reader"
+      };
+    }
+    fail(error.message);
+  }
   return profile;
 }
 
