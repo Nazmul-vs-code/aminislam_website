@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   Button, Input, Navbar, NavbarBrand, NavbarContent, NavbarItem
 } from "@heroui/react";
-import { FiLogIn, FiLogOut, FiMenu, FiX } from "react-icons/fi";
+import { FiGrid, FiLogIn, FiLogOut, FiMenu, FiX } from "react-icons/fi";
 import LanguageToggle from "../common/LanguageToggle";
 
 const copy = {
@@ -22,12 +22,22 @@ export default function Header({ lang, user, menuOpen, setMenuOpen, changeLang, 
   const [submitting, setSubmitting] = useState(false);
   const navigation = (
     <>
-      <NavbarItem><Link to="/">{t.home}</Link></NavbarItem>
-      {user?.role === "admin" && <NavbarItem><Link to="/admin">{t.dashboard}</Link></NavbarItem>}
+      <NavbarItem><Link className="nav-link" to="/">{t.home}</Link></NavbarItem>
+      {user?.role === "admin" && (
+        <NavbarItem>
+          <Link className="nav-link nav-icon-link" to="/admin" aria-label={t.dashboard} title={t.dashboard}>
+            <FiGrid />
+            <span>{t.dashboard}</span>
+          </Link>
+        </NavbarItem>
+      )}
     </>
   );
   const account = user ? (
-    <Button size="sm" className="account-button" onPress={logout}><FiLogOut />{t.logout}</Button>
+    <Button size="sm" className="account-button" onPress={logout} aria-label={t.logout}>
+      <FiLogOut />
+      <span className="account-label">{t.logout}</span>
+    </Button>
   ) : (
     <Button size="sm" className="account-button" onPress={() => setAuthOpen(true)}>
       <FiLogIn />{lang === "en" ? "Sign in" : "সাইন ইন"}
@@ -72,7 +82,12 @@ export default function Header({ lang, user, menuOpen, setMenuOpen, changeLang, 
         <div className="sm:hidden mobile-nav">
           <Link to="/" onClick={() => setMenuOpen(false)}>{t.home}</Link>
           <Link to="/#stories" onClick={() => setMenuOpen(false)}>{lang === "en" ? "Stories" : "গল্প"}</Link>
-          {user?.role === "admin" && <Link to="/admin" onClick={() => setMenuOpen(false)}>{t.dashboard}</Link>}
+          {user?.role === "admin" && (
+            <Link className="mobile-dashboard-link" to="/admin" onClick={() => setMenuOpen(false)}>
+              <FiGrid />
+              {t.dashboard}
+            </Link>
+          )}
           <LanguageToggle lang={lang} onChange={changeLang} />
           {account}
         </div>

@@ -61,6 +61,16 @@ a { color: inherit; }
   transition: color .2s ease;
 }
 .nav-link:hover { color: #2d6b59; }
+.nav-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #ccd8d2;
+  border-radius: 999px;
+  background: #eef4f0;
+}
+.nav-icon-link svg { font-size: 16px; }
 .account-button {
   background: var(--green) !important;
   color: white !important;
@@ -68,6 +78,7 @@ a { color: inherit; }
   border-radius: 999px;
   padding: 0 18px;
 }
+.account-button svg { font-size: 16px; }
 .mobile-nav {
   display: flex;
   flex-direction: column;
@@ -76,6 +87,12 @@ a { color: inherit; }
   background: #fbfaf6;
   border-bottom: 1px solid var(--line);
   font-weight: 600;
+}
+.mobile-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
 }
 
 .site-main {
