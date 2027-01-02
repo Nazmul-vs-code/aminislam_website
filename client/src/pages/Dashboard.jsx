@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { api } from "../api";
 import PostEditor from "../components/dashboard/PostEditor";
 import PostList from "../components/dashboard/PostList";
@@ -10,7 +11,10 @@ export default function Dashboard({ lang }) {
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const load = () => api("/api/admin/posts").then(setPosts).catch((error) => setError(error.message));
+  const load = () => api("/api/admin/posts").then(setPosts).catch((error) => {
+    setError(error.message);
+    toast.error(error.message);
+  });
   useEffect(load, []);
   const submit = async (event) => {
     event.preventDefault();
@@ -24,14 +28,24 @@ export default function Dashboard({ lang }) {
       setForm(empty);
       setEditing(null);
       await load();
+      toast.success(editing ? "Post updated." : "Post saved.");
     } catch (error) {
       setError(error.message);
+      toast.error(error.message);
     } finally {
       setSaving(false);
     }
   };
   const edit = (post) => { setEditing(post.id); setForm({ title: post.title, content: post.content, featuredImage: post.featured_image || "", status: post.status }); };
-  const remove = async (id) => { await api(`/api/admin/posts/${id}`, { method: "DELETE" }); load(); };
+  const remove = async (id) => {
+    try {
+      await api(`/api/admin/posts/${id}`, { method: "DELETE" });
+      await load();
+      toast.success("Post deleted.");
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
   return (
     <div className="dashboard-page">
       <div className="dashboard-heading">

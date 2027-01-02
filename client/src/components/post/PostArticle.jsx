@@ -1,12 +1,21 @@
+import { Chip } from "@heroui/react";
+import { FiCalendar, FiUser } from "react-icons/fi";
+
 export default function PostArticle({ post, lang }) {
   return (
-    <article>
-      {post.featured_image && <img src={post.featured_image} alt="" className="w-full max-h-96 object-cover mb-8" />}
-      <h1 className="text-4xl font-bold mb-3">{post.title}</h1>
-      <p className="text-gray-500 mb-8">
-        {post.author_name} · {new Date(post.published_at).toLocaleDateString(lang)}
-      </p>
-      <div className="whitespace-pre-wrap leading-relaxed mb-10">{post.content}</div>
+    <article className="article-page">
+      {post.featured_image && (
+        <div className="article-image">
+          <img src={post.featured_image} alt={post.title} />
+        </div>
+      )}
+      <Chip size="sm" variant="flat" className="article-chip">{lang === "en" ? "STORY" : "গল্প"}</Chip>
+      <h1>{post.title}</h1>
+      <div className="article-meta">
+        <span><FiUser /> {post.author_name}</span>
+        {post.published_at && <span><FiCalendar /> {new Date(post.published_at).toLocaleDateString(lang)}</span>}
+      </div>
+      <div className="article-content">{post.content}</div>
     </article>
   );
 }
