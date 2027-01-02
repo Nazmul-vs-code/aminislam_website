@@ -1,8 +1,8 @@
 import { Button, Input, Select, SelectItem, Textarea } from "@heroui/react";
 
-export default function PostEditor({ lang, form, setForm, editing, onSubmit }) {
+export default function PostEditor({ lang, form, setForm, editing, onSubmit, saving }) {
   return (
-    <form onSubmit={onSubmit} className="space-y-4 border p-5 mb-10">
+    <form onSubmit={onSubmit} className="post-editor">
       <Input
         label={lang === "en" ? "Title" : "শিরোনাম"}
         value={form.title}
@@ -29,7 +29,7 @@ export default function PostEditor({ lang, form, setForm, editing, onSubmit }) {
         <SelectItem key="draft">{lang === "en" ? "Draft" : "খসড়া"}</SelectItem>
         <SelectItem key="published">{lang === "en" ? "Publish" : "প্রকাশ"}</SelectItem>
       </Select>
-      <Button type="submit" color="primary">
+      <Button type="submit" className="editor-submit" isLoading={saving}>
         {editing
           ? (lang === "en" ? "Update post" : "পোস্ট আপডেট")
           : (lang === "en" ? "Save post" : "পোস্ট সংরক্ষণ")}
